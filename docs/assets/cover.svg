@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="TCAS-I-2017-1308 Sub-1 V Bandgap Reference with ATC Compensation Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#141e34"/>
+      <stop offset="100%" stop-color="#1b2436"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="80%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="22%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="atcCurve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#18243d" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="rounded">
+      <rect x="0" y="0" width="1200" height="340" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <!-- Background -->
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glowAmber)"/>
+    <rect width="1200" height="340" fill="url(#glowEmerald)"/>
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accentBar)"/>
+
+    <!-- Subtle background thermal ring -->
+    <circle cx="968" cy="170" r="148" fill="none" stroke="#f59e0b" stroke-opacity="0.08" stroke-width="1.5"/>
+    <circle cx="968" cy="170" r="110" fill="none" stroke="#34d399" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Left Header Eyebrow Pill -->
+    <rect x="52" y="34" width="508" height="28" rx="14" fill="#271f14" stroke="#f59e0b" stroke-opacity="0.48" stroke-width="1"/>
+    <circle cx="69" cy="48" r="4" fill="#f59e0b"/>
+    <text x="82" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#fde68a" letter-spacing="0.8">OPEN-SOURCE SILICON REPRODUCTION · IEEE TCAS-I 2017 · PP. 1308</text>
+
+    <!-- Main Title & Subtitle -->
+    <text x="52" y="114" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f8fafc" letter-spacing="-0.6">Sub-1 V Bandgap +</text>
+    <text x="52" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="35" font-weight="700" fill="#fcd34d" letter-spacing="-0.4">ATC Curvature Comp</text>
+    <text x="52" y="196" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="400" fill="#cbd5e1">Real GF180MCU Devices · Two-Opamp Current-Mode Core · 6-Path Foundry Root-Cause Study</text>
+
+    <!-- Bottom 3 KPI Stat Cards -->
+    <g transform="translate(52, 224)">
+      <!-- Card 1 -->
+      <rect x="0" y="0" width="212" height="82" rx="10" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4" height="82" rx="2" fill="#f59e0b"/>
+      <text x="18" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8" letter-spacing="0.8">VREF @ 1.8 V, 27 °C</text>
+      <text x="18" y="53" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#fcd34d">0.546738 V</text>
+      <text x="18" y="71" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#cbd5e1">-0.066% vs 0.5471 V</text>
+
+      <!-- Card 2 -->
+      <rect x="228" y="0" width="212" height="82" rx="10" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+      <rect x="228" y="0" width="4" height="82" rx="2" fill="#38bdf8"/>
+      <text x="246" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8" letter-spacing="0.8">QUIESCENT CURRENT</text>
+      <text x="246" y="53" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#38bdf8">24.32 µA</text>
+      <text x="246" y="71" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#cbd5e1">vs 28 µA paper target</text>
+
+      <!-- Card 3 -->
+      <rect x="456" y="0" width="212" height="82" rx="10" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+      <rect x="456" y="0" width="4" height="82" rx="2" fill="#34d399"/>
+      <text x="474" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8" letter-spacing="0.8">ATC-COMPENSATED TC</text>
+      <text x="474" y="53" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#34d399">3.29 ppm/°C</text>
+      <text x="474" y="71" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#cbd5e1">9.93 → 3.29 · -40..140 °C</text>
+    </g>
+
+    <!-- Right-side stylized VREF(T) Curvature Compensation Graphic -->
+    <g transform="translate(768, 44)">
+      <rect x="0" y="0" width="380" height="262" rx="14" fill="#0d1526" fill-opacity="0.86" stroke="#334155" stroke-width="1.4"/>
+
+      <!-- Panel header -->
+      <circle cx="20" cy="22" r="4" fill="#f59e0b"/>
+      <circle cx="34" cy="22" r="4" fill="#34d399"/>
+      <circle cx="48" cy="22" r="4" fill="#38bdf8"/>
+      <text x="66" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#94a3b8">vref_vs_temp.csv · 1.8 V TT</text>
+
+      <!-- Plot grid -->
+      <g stroke="#334155" stroke-opacity="0.55" stroke-width="0.9">
+        <line x1="28" y1="64" x2="352" y2="64"/>
+        <line x1="28" y1="100" x2="352" y2="100"/>
+        <line x1="28" y1="136" x2="352" y2="136" stroke-dasharray="4 4" stroke="#64748b"/>
+        <line x1="28" y1="172" x2="352" y2="172"/>
+        <!-- Low-T / High-T ATC zone boundaries -->
+        <line x1="112" y1="50" x2="112" y2="190" stroke="#f59e0b" stroke-opacity="0.38" stroke-dasharray="3 3"/>
+        <line x1="268" y1="50" x2="268" y2="190" stroke="#f59e0b" stroke-opacity="0.38" stroke-dasharray="3 3"/>
+      </g>
+
+      <!-- Shaded ATC active regions -->
+      <rect x="28" y="50" width="84" height="140" fill="#f59e0b" fill-opacity="0.06"/>
+      <rect x="268" y="50" width="84" height="140" fill="#f59e0b" fill-opacity="0.06"/>
+      <text x="70" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#fcd34d">ATC Low-T</text>
+      <text x="190" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#94a3b8">Mid-T Core</text>
+      <text x="310" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#fcd34d">ATC High-T</text>
+
+      <!-- Dashed parabolic uncompensated curve (9.93 ppm/°C) -->
+      <path d="M 32 184 Q 190 52, 348 184" fill="none" stroke="#f59e0b" stroke-opacity="0.88" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/>
+
+      <!-- Flattened solid ATC-compensated S-curve (3.29 ppm/°C) -->
+      <path d="M 32 136 C 72 135, 92 146, 128 145 C 166 144, 212 126, 256 127 C 292 128, 316 142, 348 143" fill="none" stroke="url(#atcCurve)" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Legend chips -->
+      <line x1="36" y1="84" x2="58" y2="84" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <text x="64" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#fde68a">Uncomp: 9.93 ppm/°C</text>
+      <line x1="202" y1="84" x2="224" y2="84" stroke="#34d399" stroke-width="2.8"/>
+      <text x="230" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#a7f3d0">ATC: 3.29 ppm/°C</text>
+
+      <!-- X-axis temperature ticks -->
+      <text x="34" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">-40 °C</text>
+      <text x="190" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">27 °C</text>
+      <text x="348" y="205" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8">140 °C</text>
+
+      <!-- Spread badge -->
+      <rect x="28" y="218" width="324" height="28" rx="7" fill="#132620" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="190" y="236" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#a7f3d0">2.9× TC Improvement · 0.324 mV Full-Range Spread</text>
+    </g>
+
+    <!-- Subtle outer border -->
+    <rect x="0.5" y="0.5" width="1199" height="339" rx="16" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1"/>
+  </g>
+</svg>
