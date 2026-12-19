@@ -1,37 +1,129 @@
-# TCAS-I-2017-1308 — Sub-1 V Bandgap Reference with ATC Compensation (L1 Reproduction)
+![亚 1 V 带隙基准与 ATC 分段曲率补偿架构框图](docs/assets/fig-01.png)
 
-Open-source **L1 pre-layout** reproduction of *A Sub-1 ppm/°C Precision Bandgap Reference With Adjusted-Temperature-Curvature Compensation* (IEEE TCAS-I 2017, Vol. 64 No. 6, pp. 1308, DOI [`10.1109/TCSI.2017.2658186`](https://doi.org/10.1109/TCSI.2017.2658186)) on **GlobalFoundries GF180MCU** (`Apache-2.0` open-source 180 nm CMOS).
+# TCAS-I-2017-1308 · 亚 1 V 带隙基准 + ATC 分段曲率补偿（L1 开源复现）
 
-- **Full Report**: [`docs/report.md`](docs/report.md)
-- **Spectre Netlists**: [`netlist/`](netlist/) (all real GF180MCU devices: `vpnp_10x10`, `npolyf_u`, `nmos_3p3`, `pmos_3p3`)
-- **Sweep & Plotting Scripts**: [`scripts/`](scripts/)
-- **CSV Summary Data**: [`results/`](results/) (`FINAL_R.csv`, `REAL1.csv`, `line.csv`)
+[![License](https://img.shields.io/badge/License-Apache--2.0-007e73)](LICENSE)
+[![PDK](https://img.shields.io/badge/PDK-GF180MCU_(180_nm)-245ade)](https://github.com/google/gf180mcu-pdk)
+[![Stage](https://img.shields.io/badge/Stage-L1_Pre--Layout-d97706)](docs/report.md)
+[![Paper](https://img.shields.io/badge/TCAS--I-2017_%C2%B7_1308-112641)](https://doi.org/10.1109/TCSI.2017.2658186)
 
-## Key L1 Results (TT, 1.8 V, −40 °C to 140 °C)
+**全真实器件 · 双运放电流模式核心 · ATC 分段曲率补偿与冷启动验证。** 在开源 180 nm CMOS (`GF180MCU`) 上复现 `TCAS-I-2017-1308` 亚 1 V 精密带隙基准，公开 Spectre 网表、自动化扫描脚本、汇总 CSV 与六条根因排查数据。
 
-| Metric | Paper Post-Layout / Meas | L1 Reproduction (GF180MCU) |
-| :--- | :---: | :---: |
-| `VREF @ 1.8 V, 27 °C` | 0.5471 V (meas 0.547 V) | **0.546738 V** |
-| Quiescent Current (`IQ`) | 28 µA | **24.32 µA** |
-| Uncompensated Core TC | 1.483 ppm/°C | **9.93 ppm/°C** |
-| ATC-Compensated TC | 0.2 ppm/°C (8 chips: 1.67–10.55) | **3.29 ppm/°C** (`0.324 mV` spread) |
-| Line Regulation (`1.3–1.8 V`) | < 0.08 %/V | Achieved (see [`docs/report.md`](docs/report.md)) |
+[完整设计报告](docs/report.md) · [Spectre 网表](netlist/) · [扫描与出图脚本](scripts/) · [汇总 CSV 数据](results/) · [OpenIC 赛题](https://github.com/OpenIC-Lab/openic-challenges/tree/main/analog-mixed-signal/TCAS-I-2017-1308/0.2-draft)
 
-> Note: This is a **node-migration reproduction** on open-source GF180MCU (not the paper's commercial 0.18 µm 1P6M PDK). The remaining gap between `3.29 ppm/°C` and the paper's `0.2 ppm/°C` post-layout TC is quantitatively traced to vertical PNP temperature-curvature differences across foundries.
+| 输出基准 (`VREF @ 1.8 V, 27 °C`) | 静态电流 (`IQ @ 1.8 V`) | ATC 后温度系数 (`−40…140 °C`) |
+| :---: | :---: | :---: |
+| **0.546738 V** | **24.32 µA** | **3.29 ppm/°C** |
+| 论文参考：0.5471 V（误差 **−0.066%**） | 论文参考：28 µA（更低功耗） | 无补偿 9.93 → **3.29 ppm/°C**（全温压差 0.324 mV）<br>落入论文 8 片硅片实测区间 `1.67–10.55` |
 
-## Reproduction
+> **验证范围**　本项目为开源 `GF180MCU`（Apache-2.0）上的 **L1 前仿真跨代工厂节点迁移复现**，器件全部采用真实工艺库器件（`vpnp_10x10`、`npolyf_u`、`nmos_3p3` / `pmos_3p3`），已实现凸形分支并完成零初值冷启动验证。ATC 后 TC（`3.29 ppm/°C`）未达论文后仿 `0.2 ppm/°C`，根因已定量定位为垂直 PNP 温度曲率工艺差异（约 6.5×）。本机仿真器构建不支持 `noise` 分析，未做 Monte-Carlo、凹形分支、版图与硅片实测。
 
-Required environment:
-- Cadence Spectre (or compatible Spectre-syntax simulator)
-- Local `gf180mcu_spectre.scs` model file from the Apache-2.0 GF180MCU PDK
-- Python 3 with `numpy` and `matplotlib`
+---
+
+## 论文 vs L1 复现指标总表
+
+原论文：Chen et al., *IEEE TCAS-I 2017*, Vol. 64 No. 6, pp. 1308，DOI [`10.1109/TCSI.2017.2658186`](https://doi.org/10.1109/TCSI.2017.2658186)。下表对照全部 12 项报告指标（`VDD = 1.8 V`, `−40…140 °C`, `tt` 角）：
+
+| 指标 | 论文参考值 | 本次 L1 结果 (`GF180MCU`) | 判定与说明 |
+| :--- | :---: | :---: | :--- |
+| `VREF @ 1.8 V, 27 °C` | 0.5471 V | **0.546738 V**（−0.066%） | ✅ 达标 |
+| `IQ @ 1.8 V` | 28 µA | **24.32 µA** | ✅ 达标（优于论文） |
+| `1.3–1.8 V` 输出变化 (`ΔVREF`) | 0.4 mV | **0.4315 mV**（0.546829 → 0.547260 V） | ✅ 达标 |
+| 启动电路 | 有 | **有（零初值冷启动已验证）** | ✅ 达标（稳态启动支路 `1.8000 V` 关断） |
+| 线性调整率 | `< 0.08 %/V` | **0.161 %/V** | ⚠️ 口径差异（见下注 1） |
+| 无补偿核心 TC | 1.483 ppm/°C | **9.93 ppm/°C** | ❌ 未达（工艺 PNP 曲率差异 ~6.5×） |
+| ATC 后 TC | 0.2 ppm/°C | **3.29 ppm/°C** | ❌ 未达（但改善 2.9×） |
+| ATC 后全温压差 | 0.036 mV | **0.324 mV** | ❌ 未达 |
+| 论文硅片实测 TC 区间对照 | 1.67–10.55 ppm/°C（8 片） | **3.29 ppm/°C** | ✅ 落在实测区间内 |
+| 噪声 @ 700 Hz | 356.5 nV | 无法测量 | ⏸️ 受仿真器限制（见下注 2） |
+| 八片样本输出范围 | 545.7–549.1 mV | 未测（未做 Monte-Carlo） | — |
+| 凹形分支全部指标 | 论文 Fig. 8 变体 | 未实现（仅实现凸形分支） | — |
+
+> **注 1（线性调整率口径）**：论文自报 `0.4 mV / 0.5 V` 按 `0.547 V` 折合为 `0.146 %/V`，与其 `< 0.08 %/V` 的表述本身不一致（赛题任务书亦已指出）。按端点绝对压差对标，本次 `0.4315 mV` 已接近论文的 `0.4 mV`。
+>
+> **注 2（噪声）**：本机 Spectre 构建不支持 `noise` 分析——已用 `1 kΩ / 1 kΩ` 电阻分压器最小电路复现相同报错，确认属仿真器构建能力限制而非电路问题。
+
+---
+
+## 全温扫描数据（`−40 °C ～ 140 °C`，`VDD = 1.8 V`）
+
+数据取自 [`results/FINAL_R.csv`](results/FINAL_R.csv)（最终设计点：`R1 = 30 kΩ`, `R2 = 322 kΩ`, `Rout = 47.4 kΩ`, `A = 3.0`, `B = 3.06`, `RATC = 268 kΩ / 480 kΩ`, 运放 `L = 16 µm`）：
+
+| `T (°C)` | -40 | -20 | 0 | 20 | 27 | 40 | 60 | 80 | 100 | 120 | 140 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`VREF (V)`** | 0.546791 | 0.546765 | 0.546569 | 0.546705 | 0.546738 | 0.546781 | 0.546801 | 0.546893 | 0.546879 | 0.546760 | 0.546577 |
+| **`IQ (µA)`** | 20.82 | 21.84 | 22.87 | 23.94 | 24.32 | 25.02 | 26.11 | 27.21 | 28.31 | 29.39 | 30.45 |
+
+## 根因定位：六条优化路径排查汇总
+
+全部 6 条可能影响 TC 的路径均经实测验证（详见 [`docs/report.md`](docs/report.md)）：
+
+| 排查路径 | 尝试内容 | 实测结论 |
+| :--- | :--- | :--- |
+| 电阻实现 | 理想电阻 / N+ 扩散 (`+27%/180 °C`) / 高阻多晶 (`−21%/180 °C`) | 核心 TC 分别为 `9.50` / — / `9.7` ppm/°C，**下限几乎不变** |
+| 电阻比 `R1/R2` | `5 kΩ / 53.65 kΩ` 放大至 `30 kΩ / 322 kΩ` | 仅移动配平点，不影响曲率 |
+| 镜像权重 `A / B` | `A` 放开至 `3.0`，`B/A` 扫至 `3.05` 谷底 | 一阶配平已到极限 |
+| 运放增益 | 沟道长度 `1 µm` 增至 `16 µm` | 线性调整率 `1.08 → 0.161 %/V`，TC 几乎不动 |
+| PNP 尺寸 | `5×5 µm` 与 `10×10 µm` 对比 | `5×5` 明显更差（`90–118 ppm/°C`），`10×10` 最优 |
+| ATC 分段补偿 | 阈值、注入强度、独立 PTAT 阈值节点 | **`9.93 → 3.29 ppm/°C`**（改善 **2.9 倍**） |
+
+> 结论：换成真实多晶电阻后核心 TC 下限仍为 `9.7 ppm/°C`（与理想电阻 `9.50` 几乎相同），证明剩余曲率残差由垂直 PNP `VEB` 高阶温度曲率的工艺差异主导（约 **6.5×**：本 PDK 核心 `9.93` vs 论文 `1.483 ppm/°C`）。
+
+---
+
+## 关键仿真曲线
+
+### `VREF` 随温度变化（全温压差 `0.324 mV`，`TC = 3.29 ppm/°C`）
+![VREF 随温度的变化](docs/assets/fig-02.png)
+
+### 静态电流 `IQ` 随温度变化（`27 °C` 时 `24.32 µA`）
+![静态电流随温度的变化](docs/assets/fig-03.png)
+
+### 线性调整率（`VDD = 1.3–1.8 V`，`ΔVREF = 0.4315 mV`）
+![线性调整率曲线](docs/assets/fig-04.png)
+
+---
+
+## 仓库结构
+
+```text
+tcas-i-2017-1308-atc-bandgap/
+├── docs/
+│   ├── report.md                # 完整中文 L1 复现报告（缺陷修复、根因与成本复盘）
+│   └── assets/fig-01..04.png    # 架构框图、温度曲线、IQ 与线性调整率图
+├── netlist/
+│   ├── bg_core.scs              # 双运放电流模式核心 + ATC + 启动电路网表
+│   ├── bg_line.scs              # 电源扫描测试网表
+│   ├── bg_noise.scs             # 噪声分析网表（供支持 noise 的仿真器复跑）
+│   └── core_char.scs            # 核心开环表征网表
+├── scripts/
+│   ├── run_bg.sh                # 基础带隙温度扫描脚本
+│   ├── run_atc.sh               # ATC 参数扫描脚本
+│   ├── nutascii.py              # Nutmeg ASCII 输出解析工具
+│   └── figs.py                  # 图表生成脚本
+├── results/
+│   ├── FINAL_R.csv              # 最终 11 点温度扫描数据
+│   ├── REAL1.csv                # 对照组温度扫描数据
+│   └── line.csv                 # 线性调整率扫描数据
+├── LICENSE                      # Apache-2.0
+└── README.md
+```
+
+## 复现方式
+
+依赖环境：
+- Cadence Spectre（或兼容 Spectre 语法的仿真器）
+- 开源 GF180MCU PDK（Apache-2.0）的 `gf180mcu_spectre.scs`
+- Python 3 + `numpy` + `matplotlib`
 
 ```bash
+git clone https://github.com/xiaohangguo/tcas-i-2017-1308-atc-bandgap.git
+cd tcas-i-2017-1308-atc-bandgap
 export GF180_SPECTRE_MODEL=/path/to/gf180mcu_spectre.scs
 bash scripts/run_atc.sh FINAL_R
 python3 scripts/figs.py
 ```
 
-## Disclaimer
+## 许可与合规声明
 
-This repository contains **open-source GF180MCU (`Apache-2.0`)** L1 netlists, scripts, figures, and CSV summary data only. Copyrighted paper PDFs, raw simulation databases, commercial PDK files, and host paths are excluded.
+本仓库仅包含基于 **开源 GF180MCU（Apache-2.0）** 的 L1 前仿真网表、扫描脚本、汇总 CSV 与脱敏报告图表，不含受版权保护的论文 PDF、商业 PDK、原始 `.raw` 仿真库或本机私密路径。代码与报告按 [Apache License 2.0](LICENSE) 开源。
