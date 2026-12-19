@@ -1,0 +1,109 @@
+// ============================================================================
+// bg_core.scs - sub-1 V current-mode bandgap, TWO-OPAMP structure (paper Fig.3)
+//
+//   OP1 servos V(a)=V(b)  ->  IPT = dVEB/R1 = VT*ln(8)/R1   (branches A, B)
+//   OP2 servos V(c)=V(a)  ->  INT = Veb1/R2                 (branch C)
+//   mirror bank g1 : M1 (branch A), M2 (branch B), M5 (output)
+//   mirror bank g2 : M3 (branch C, R2), M4 (output)
+//   VREF = Rout*(IPT + k*INT)
+//
+// Every geometry is parameterised so the quiescent current can be scaled.
+// ============================================================================
+simulator lang=spectre
+global 0
+include "@MODEL@" section=tt
+
+parameters vddv=@VDD@ r1=@R1@ r2=@R2@ rout=@ROUT@ rb=@RB@ wt=@WT@ wd=@WD@ wl=@WL@ w2=@W2@ w2p=@W2P@ wm=@WM@ wm4=@WM4@ lo=@LO@ wpt=@WPT@ ratc=@RATC@ ratcl=@RATCL@ rw=@RW@ rl1=@RL1@ rl2=@RL2@ rlo=@RLO@ ltl=@LTL@ wm5=@WM5@ wst=@WST@ rst=@RST@ winjh=@WINJH@ winjl=@WINJL@
+
+Vdd (vdd 0) vsource dc=vddv
+
+// ---- PMOS bias: Rb + diode-connected PMOS ----------------------------------
+Rb  (bp 0) resistor r=rb
+Mbp (bp bp vdd vdd) pmos_3p3 w=wm l=1u
+
+// ---- OP1: PMOS pair (a,b) + NMOS mirror load -------------------------------
+Mtail1 (s1 bp vdd vdd) pmos_3p3 w=wt l=@LO@
+Mdp1a  (d1a a  s1 vdd) pmos_3p3 w=wd l=@LO@
+Mdp1b  (d2a b  s1 vdd) pmos_3p3 w=wd l=@LO@
+Mln1a  (d1a d1a 0 0)   nmos_3p3 w=wl l=@LO@
+Mln1b  (d2a d1a 0 0)   nmos_3p3 w=wl l=@LO@
+M2na   (g1  d2a 0 0)   nmos_3p3 w=w2 l=@LO@
+M2pa   (g1  bp  vdd vdd) pmos_3p3 w=w2p l=@LO@
+Cca    (g1  d2a) capacitor c=1p
+
+// ---- OP2: PMOS pair (c,a) + NMOS mirror load -------------------------------
+Mtail2 (s2 bp vdd vdd) pmos_3p3 w=wt l=@LO@
+Mdp2c  (d1b a  s2 vdd) pmos_3p3 w=wd l=@LO@
+Mdp2a  (d2b c  s2 vdd) pmos_3p3 w=wd l=@LO@
+Mln2c  (d1b d1b 0 0)   nmos_3p3 w=wl l=@LO@
+Mln2a  (d2b d1b 0 0)   nmos_3p3 w=wl l=@LO@
+M2nb   (g2  d2b 0 0)   nmos_3p3 w=w2 l=@LO@
+M2pb   (g2  bp  vdd vdd) pmos_3p3 w=w2p l=@LO@
+Ccb    (g2  d2b) capacitor c=1p
+
+// ---- mirror bank 1 (PTAT) ---------------------------------------------------
+Mm1 (a  g1 vdd vdd) pmos_3p3 w=wm l=1u
+Mm2 (b  g1 vdd vdd) pmos_3p3 w=wm l=1u
+Mm5 (o  g1 vdd vdd) pmos_3p3 w=@WM5@ l=1u
+
+// ---- mirror bank 2 (CTAT) ---------------------------------------------------
+Mm3 (c  g2 vdd vdd) pmos_3p3 w=wm l=1u
+Mm4 (o  g2 vdd vdd) pmos_3p3 w=wm4 l=1u
+
+// ---- bandgap core -----------------------------------------------------------
+Xq1 (0 0 a)  vpnp_10x10
+Xq2a (0 0 n2) vpnp_10x10
+Xq2b (0 0 n2) vpnp_10x10
+Xq2c (0 0 n2) vpnp_10x10
+Xq2d (0 0 n2) vpnp_10x10
+Xq2e (0 0 n2) vpnp_10x10
+Xq2f (0 0 n2) vpnp_10x10
+Xq2g (0 0 n2) vpnp_10x10
+Xq2h (0 0 n2) vpnp_10x10
+// real high-resistivity poly resistors (temperature-dependent, as in the paper)
+Xr1  (b n2 0) npolyf_u r_width=@RW@ r_length=@RL1@
+Xr2  (c 0 0)  npolyf_u r_width=@RW@ r_length=@RL2@
+Xro  (o 0 0)  npolyf_u r_width=@RW@ r_length=@RLO@
+
+
+// ---- ATC (adjusted-temperature-curvature) compensation ----------------------
+// PTAT voltage node: IPT copied into Ratc
+Mpt  (p  g1 vdd vdd) pmos_3p3 w=@WPT@ l=1u
+Ratc (p 0) resistor r=@RATC@
+MptL (pl g1 vdd vdd) pmos_3p3 w=@WPT@ l=1u
+RatcL (pl 0) resistor r=@RATCL@
+
+// Two low-current transconductors compare the CTAT node (a) with the PTAT
+// node (p). Each drives a mirror that adds its difference current into the
+// output resistor, so the correction grows only where the curvature is.
+// --- high-T side: active when V(p) > V(a) ---
+MctH  (scH bp vdd vdd) pmos_3p3 w=2u l=@LTL@
+Mch1  (nh1 a  scH vdd) pmos_3p3 w=4u l=4u
+Mch2  (nh2 p  scH vdd) pmos_3p3 w=4u l=4u
+Mnh1  (nh1 nh1 0 0)    nmos_3p3 w=4u l=4u
+Mnh2  (nh2 nh1 0 0)    nmos_3p3 w=4u l=4u
+Mphd  (nh2 nh2 vdd vdd) pmos_3p3 w=2u l=4u
+MphI  (o   nh2 vdd vdd) pmos_3p3 w=@WINJH@ l=4u
+
+// --- low-T side: active when V(a) > V(p) ---
+MctL  (scL bp vdd vdd) pmos_3p3 w=2u l=@LTL@
+Mcl1  (nl1 pl scL vdd) pmos_3p3 w=4u l=4u
+Mcl2  (nl2 a  scL vdd) pmos_3p3 w=4u l=4u
+Mnl1  (nl1 nl1 0 0)    nmos_3p3 w=4u l=4u
+Mnl2  (nl2 nl1 0 0)    nmos_3p3 w=4u l=4u
+Mpld  (nl2 nl2 vdd vdd) pmos_3p3 w=2u l=4u
+MplI  (o   nl2 vdd vdd) pmos_3p3 w=@WINJL@ l=4u
+
+// ---- start-up circuit -------------------------------------------------------
+// g1 sits at VDD while the loop is off and at ~0.74 V once running. Two stacked
+// NMOS (2x Vth) sense that, a pull-up converts it, and a PMOS kicks node `a`
+// until the loop takes over; the kick device then turns itself off.
+Mst1a (stm g1 0   0) nmos_3p3 w=@WST@ l=2u
+Mst1b (stn g1 stm 0) nmos_3p3 w=@WST@ l=2u
+Rst   (vdd stn) resistor r=@RST@
+Mst2  (a  stn vdd vdd) pmos_3p3 w=@WST@ l=2u
+
+opts1 options temp=@TEMP@
+dcop1 dc
+save a b c o n2 g1 g2 bp d1a d2a d1b d2b stm stn nh2 nl2 p pl
+save Vdd:p

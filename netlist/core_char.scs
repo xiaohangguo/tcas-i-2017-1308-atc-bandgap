@@ -1,0 +1,36 @@
+// Open-loop characterisation of the bandgap core: the PMOS mirror gate is driven
+// by an ideal source and swept, so the required operating point can be located
+// independently of the opamp.
+simulator lang=spectre
+global 0
+// Set include path to your local gf180mcu_spectre.scs (from GF180MCU Apache-2.0 PDK)
+include "@MODEL@" section=tt
+
+parameters vddv=1.8 r1=8k r3=250k rout=82k
+
+Vdd (vdd 0) vsource dc=vddv
+Vg  (g 0)  vsource dc=0
+
+// PMOS mirror bank driven by the ideal gate voltage
+Mm1 (a g vdd vdd) pmos_3p3 w=8u l=1u
+Mm2 (b g vdd vdd) pmos_3p3 w=8u l=1u
+Mm3 (o g vdd vdd) pmos_3p3 w=8u l=1u
+
+// bandgap core
+Xq1 (0 0 a)  vpnp_10x10
+Xq2a (0 0 n2) vpnp_10x10
+Xq2b (0 0 n2) vpnp_10x10
+Xq2c (0 0 n2) vpnp_10x10
+Xq2d (0 0 n2) vpnp_10x10
+Xq2e (0 0 n2) vpnp_10x10
+Xq2f (0 0 n2) vpnp_10x10
+Xq2g (0 0 n2) vpnp_10x10
+Xq2h (0 0 n2) vpnp_10x10
+R1   (b n2)  resistor r=r1
+R3   (a 0)   resistor r=r3
+Rout (o 0)   resistor r=rout
+
+opts1 options temp=27
+sweep1 dc dev=Vg param=dc start=0.6 stop=1.6 step=0.02
+save a b o n2
+save Vdd:p
